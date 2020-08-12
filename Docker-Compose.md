@@ -6,7 +6,7 @@ The following is a Docker Compose configuration file (docker-compose.yml) that w
 version: "3.8"
 services:
   gateway:
-    image: mguinness/intellicentergateway:v1.0
+    image: mguinness/intellicentergateway
     container_name: gateway
     restart: unless-stopped 
     environment:
@@ -59,7 +59,7 @@ Below is a brief description of what each service section does:
 
 ```yaml
 gateway:
-  image: mguinness/intellicentergateway:v1.0
+  image: mguinness/intellicentergateway
   container_name: gateway
   restart: unless-stopped 
   environment:
