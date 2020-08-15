@@ -6,14 +6,16 @@ The following is a NGINX configuration file (located at /config/nginx/site-confs
 server {
     listen 443 ssl http2 default_server;
     server_name _;
-    include /config/nginx/ssl.conf;
+    ssl_certificate /config/keys/letsencrypt/fullchain.pem;
+    ssl_certificate_key /config/keys/letsencrypt/privkey.pem;
     return 301 https://www.$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
     server_name *.<domain>.duckdns.org;
-    include /config/nginx/ssl.conf;
+    ssl_certificate /config/keys/letsencrypt/fullchain.pem;
+    ssl_certificate_key /config/keys/letsencrypt/privkey.pem;
     location / {
         proxy_pass http://gateway;
         proxy_http_version 1.1;
@@ -39,7 +41,8 @@ Below is a brief description of what each server block does:
 server {
     listen 443 ssl http2 default_server;
     server_name _;
-    include /config/nginx/ssl.conf;
+    ssl_certificate /config/keys/letsencrypt/fullchain.pem;
+    ssl_certificate_key /config/keys/letsencrypt/privkey.pem;
     return 301 https://www.$host$request_uri;
 }
 ```
@@ -50,7 +53,8 @@ The above block listens on port 443 (https) and the default_server parameter on 
 server {
     listen 443 ssl http2;
     server_name *.<domain>.duckdns.org;
-    include /config/nginx/ssl.conf;
+    ssl_certificate /config/keys/letsencrypt/fullchain.pem;
+    ssl_certificate_key /config/keys/letsencrypt/privkey.pem;
     location / {
         proxy_pass http://gateway;
         proxy_http_version 1.1;
