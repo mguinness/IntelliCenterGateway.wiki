@@ -8,7 +8,7 @@ To start you will need to login to the Amazon account that you use for your Alex
 
 To create a skill you will need to create an [Amazon Developer account](https://developer.amazon.com/) where you will have to enter some personal details including name, phone and address.  This is required for listing applications on the Amazon store and the developer/company name is shown on the application listing (and hard to change later).
 
-You are also asked if you expect to monetize applications and how to recieve payments which is not necessary for this skill so it can be skipped.  The web page [Amazon Developer Account Setup](https://support.zype.com/hc/en-us/articles/215958827-Amazon-Developer-Account-Setup) gives more information on the signup process.
+You are also asked if you expect to monetize applications and how to receive payments which is not necessary for this skill so it can be skipped.  The web page [Amazon Developer Account Setup](https://support.zype.com/hc/en-us/articles/215958827-Amazon-Developer-Account-Setup) gives more information on the signup process.
 
 ## Alexa Skills Kit
 
