@@ -4,7 +4,7 @@ This application can be used on any computer running Linux, macOS or Windows wit
 
 ### Docker on Raspberry Pi
 
-If you don't already have Docker installed, follow the guide [Installing Docker and Docker Compose on Raspberry Pi](https://danielbkr.net/installing-docker-rpi/). Once that is complete you can simply run the following command.
+If you don't already have Docker installed, follow the guide ~~[Installing Docker and Docker Compose on Raspberry Pi](https://danielbkr.net/installing-docker-rpi/)~~ ([archived](https://archive.is/SkD1B)). Once that is complete you can simply run the following command.
 
 `docker run -it -p 5000:80 -e "Configuration__TelnetHost=192.168.1.100" -e "Users__user=pa55word" mguinness/intellicentergateway`
 
