@@ -1,10 +1,10 @@
-# Wireless Remote
+# Introduction
 
 There are several cheap radio frequency (RF) controlled outlets using the 433MHz frequency with a range of up to 50 feet.  If you search for Etekcity, Dewenwils & BN-LINK you'll find many wireless controlled outlets with remote controls for either 1, 3 or 5 devices.  The remotes themselves can be found for around $10 and are ideal for this purpose as long as they use 433MHz.
 
 ## Hardware/Software
 
-To interface with the Raspberry Pi it's recommended to get a Superheterodyne 433Mhz receiver module which can be found for less than $5.  They will connect to the general purpose input/output (GPIO) pins on the Raspberry Pi using dupont leads and the data pin should be GPIO 27.  Once you have it connected up you will need the Python module [rpi-rf](https://github.com/milaq/rpi-rf) to allow receiving 433MHz signals.  Use `pip3 install rpi-rf` to install the module on your Raspberry Pi.
+To interface with the Raspberry Pi it's recommended to get a Superheterodyne 433Mhz receiver module which can be found for less than $5.  They will connect to the general purpose input/output (GPIO) pins on the Raspberry Pi using dupont leads and the data pin should be GPIO 27.  Use 3.3V instead of 5V to power the receiver module.  Once you have it connected up you will need the Python module [rpi-rf](https://github.com/milaq/rpi-rf) to allow receiving 433MHz signals.  Use `pip3 install rpi-rf` to install the module on your Raspberry Pi.
 
 ## Python Script
 
@@ -66,7 +66,7 @@ while True:
 rfdevice.cleanup()
 ```
 
-You will need to make several changes to this file, but for now you can just run using `python3 rfrx.py` to start listening for codes.  When you press a button on the wireless remote you will see a lines like `[INFO] rfrx: 1135923 [pulselength 187, protocol 1]` displayed.  If you don't see any codes shown refer to the [rpi-rf](https://github.com/milaq/rpi-rf) repo for more help.  From the lines displayed the first 7 digit number is the one you will need.  Press every button on the remote that you intend to use and make a note of that number with the corresponding function, i.e. 1 ON.  Close the script by hitting CRTL+C once complete.
+You will need to make several changes to this file, but for now you can just run using `python3 rfrx.py` to start listening for codes.  When you press a button on the wireless remote you will see several lines like `[INFO] rfrx: 1135923 [pulselength 187, protocol 1]` displayed.  If you don't see any codes shown refer to the [rpi-rf](https://github.com/milaq/rpi-rf) repo for more help.  From the lines displayed the first 7 digit number is the one you will need.  Press every button on the remote that you intend to use and make a note of that number with the corresponding function, i.e. 1 ON.  Close the script by hitting CRTL+C once complete.
 
 You will then need to know which circuits on the IntelliCenter that you want to associate these buttons with.  Instructions in a post on the thread [IntelliCenter Gateway and Control Apps](https://www.troublefreepool.com/threads/intellicenter-gateway-and-control-apps.214299/page-3#post-1911387) will explain.  Once you have the circuit object names you wish to control, you will need to edit the file to modify the dictionary near the beginning.  Simply replace entries with the 7 digit codes from before, along with the IntelliCenter object names and value (either ON of OFF).  The param field should remain as STATUS.
 
